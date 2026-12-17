@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一課：百分數的基數 · AIM-Edu</title>
+<meta name="description" content="12 分鐘互動課：用一條 bar 同一個滑桿，講清楚百分數變化的基數。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">AIM<span>-Edu</span></a>
+    <nav class="site-nav">
+      <a href="diagnostic.html">診斷</a>
+      <a href="report.html">報告</a>
+      <a href="about.html">關於</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:34px">
+  <div class="progress"><i id="bar" style="width:20%"></i></div>
+  <div class="qnum" id="stepnum">第 1 步 / 5</div>
+
+  <!-- STEP 1 -->
+  <section class="step on" data-step="0">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">基數：百分數是「對住邊個」講？</h1>
+    <p class="lede">拖一拖滑桿。原價 $100，加價某個百分比，睇下條 bar 點變。</p>
+
+    <div class="bar-stage">
+      <div class="bar-track" id="pct-bar" style="display:flex"></div>
+      <div class="bar-label"><span>原價 $100（基數）</span><span id="add-label">+20%</span></div>
+      <input type="range" id="slider" min="0" max="50" step="5" value="20" aria-label="加價百分比">
+      <p style="margin:16px 0 4px"><b id="readout">原價 $100 → 新價 $120</b></p>
+      <p class="small" id="formula">新價 = $100 × (1 + 20%) = $100 × 1.2</p>
+    </div>
+
+    <p>每一次百分變化，都要問同一條問題：<b>呢個百分比，係對住邊個數講？</b></p>
+    <p class="small">例如「加價 20%」：20% 是<b>原價</b>的 20%，所以新價是原價 ×1.2；這 20% 不是新價的 20%。</p>
+    <div class="actions"><span></span><button class="btn" type="button" data-next="1">下一步 →</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-step="1">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">反過來：知道新價，找回原價。</h1>
+    <p>一件貨品加價 20% 後售 <b>$120</b>。原價是多少？</p>
+    <p><input type="number" id="s2-input" inputmode="decimal" placeholder="原價 $"> <button class="btn small" type="button" id="s2-check">檢查</button></p>
+    <p class="feedback" id="s2-fb"></p>
+    <p><button class="btn ghost small" type="button" id="s2-hint">給我提示</button></p>
+    <p class="small" id="s2-hint-text" hidden>加價 20% 是 ×1.2。所以新價 ÷ 1.2 = 原價。</p>
+    <div class="actions">
+      <button class="btn ghost small" type="button" data-back="0">← 上一步</button>
+      <button class="btn" type="button" data-next="2" id="s2-next" disabled>下一步 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-step="2">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">最常見的錯：用新價做基數。</h1>
+    <p>有學生計 <b>120 × 0.8 = 96</b>，當成原價。錯在哪裡？</p>
+    <div class="opts" id="s3-opts">
+      <button class="opt" type="button" data-k="A"><span class="k">A</span><span>120 已經係加咗 20% 之後的數，用佢再減 20% 就係用錯基數；應該 120 ÷ 1.2</span></button>
+      <button class="opt" type="button" data-k="B"><span class="k">B</span><span>百分數不可以逆運算，所以無法找回原價</span></button>
+      <button class="opt" type="button" data-k="C"><span class="k">C</span><span>應該用 120 × 1.2</span></button>
+      <button class="opt" type="button" data-k="D"><span class="k">D</span><span>0.8 應該寫成 0.2</span></button>
+    </div>
+    <p class="feedback" id="s3-fb"></p>
+    <div class="actions">
+      <button class="btn ghost small" type="button" data-back="1">← 上一步</button>
+      <button class="btn" type="button" data-next="3" id="s3-next" disabled>下一步 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-step="3">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">到你做：3 題。</h1>
+
+    <div class="card">
+      <p><b>1.</b> 一個數增加 25% 後是 100，原數是多少？</p>
+      <p><input type="number" id="s4a" inputmode="decimal" placeholder="原數"> <button class="btn small" type="button" id="s4a-btn">檢查</button></p>
+      <p class="feedback" id="s4a-fb"></p>
+    </div>
+
+    <div class="card">
+      <p><b>2.</b> 成本 $80，售價 $100，盈利百分率（以成本為基）是多少？</p>
+      <p><input type="text" id="s4b" inputmode="text" placeholder="例如 20%"> <button class="btn small" type="button" id="s4b-btn">檢查</button></p>
+      <p class="feedback" id="s4b-fb"></p>
+    </div>
+
+    <div class="card">
+      <p><b>3.</b> 一件貨品先加價 10%，再減價 10%，最終價格同原價比：</p>
+      <div class="opts" id="s4c-opts">
+        <button class="opt" type="button" data-k="A"><span class="k">A</span><span>高 1%</span></button>
+        <button class="opt" type="button" data-k="B"><span class="k">B</span><span>相同</span></button>
+        <button class="opt" type="button" data-k="C"><span class="k">C</span><span>低 1%</span></button>
+        <button class="opt" type="button" data-k="D"><span class="k">D</span><span>低 10%</span></button>
+      </div>
+      <p class="feedback" id="s4c-fb"></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost small" type="button" data-back="2">← 上一步</button>
+      <button class="btn" type="button" data-next="4" id="s4-next">完成第一課 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-step="4">
+    <span class="eyebrow">第一課完成</span>
+    <h1 style="font-size:clamp(1.7rem,4vw,2.3rem)">你已經識得問：「基數是誰？」</h1>
+    <p class="lede">這一課只有一個重點：百分數變化是 <b>原值 × (1 ± r)</b>。加價就 ×(1+r)，減價就 ×(1−r)，返回去就 ÷。</p>
+    <div class="card">
+      <h3>你的完成代碼</h3>
+      <p><span class="code" id="lesson-code">AIM-L-XXXX</span></p>
+      <p class="small">截圖這個畫面，DM 給我們的 IG / Threads。我們會用你真實的完成情況，決定下一課教什麼。</p>
+    </div>
+    <p><a class="btn" href="diagnostic.html">去做 20 題診斷 →</a></p>
+    <p class="small" style="margin-top:10px">未做診斷？做完會話你知，這一課是否你真正需要的卡點。</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>AIM-Edu · 免費、開源 · 題目原創</p>
+  </div>
+</footer>
+
+<script src="data/questions.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = aimLoad(AIM_LESSON_KEY) || { step: 0, s2: false, s3: false, s4: { a: false, b: false, c: false } };
+
+  function save() { aimSave(AIM_LESSON_KEY, state); }
+
+  function show(n) {
+    state.step = n;
+    save();
+    document.querySelectorAll(".step").forEach(function (el) {
+      el.classList.toggle("on", Number(el.getAttribute("data-step")) === n);
+    });
+    $("stepnum").textContent = "第 " + (n + 1) + " 步 / 5";
+    $("bar").style.width = ((n + 1) / 5 * 100) + "%";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* Step 1 */
+  function drawBar() {
+    var r = Number($("slider").value);
+    $("pct-bar").innerHTML =
+      '<div style="flex:100;background:#d9d3c2"></div>' +
+      '<div style="flex:' + r + ';background:var(--accent);opacity:.85"></div>';
+    $("add-label").textContent = "+" + r + "%";
+    $("readout").textContent = "原價 $100 → 新價 $" + (100 + r);
+    $("formula").textContent = "新價 = $100 × (1 + " + r + "%) = $100 × " + (1 + r / 100).toFixed(2);
+  }
+  $("slider").addEventListener("input", drawBar);
+  drawBar();
+
+  /* Step 2 */
+  function checkS2() {
+    var v = Number($("s2-input").value);
+    var fb = $("s2-fb");
+    if (Math.abs(v - 100) < 0.01) {
+      fb.textContent = "✓ 正確：120 ÷ 1.2 = 100。";
+      fb.className = "feedback ok";
+      state.s2 = true; save();
+      $("s2-next").disabled = false;
+      aimTrack("lesson_s2_ok", {});
+    } else if (!v) {
+      fb.textContent = "先輸入一個數。";
+      fb.className = "feedback no";
+    } else {
+      fb.textContent = "✗ 不是 " + v + "。想一想：120 是「原價 × 1.2」之後的結果。";
+      fb.className = "feedback no";
+    }
+  }
+  $("s2-check").addEventListener("click", checkS2);
+  $("s2-input").addEventListener("keydown", function (e) { if (e.key === "Enter") checkS2(); });
+  $("s2-hint").addEventListener("click", function () { $("s2-hint-text").hidden = false; });
+
+  /* Step 3 */
+  document.querySelectorAll("#s3-opts .opt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#s3-opts .opt").forEach(function (x) { x.classList.remove("sel"); });
+      b.classList.add("sel");
+      var k = b.getAttribute("data-k");
+      var fb = $("s3-fb");
+      if (k === "A") {
+        fb.textContent = "✓ 正確。120 已經包含加價，是「新值」；返回原值要除，不是再減一次。";
+        fb.className = "feedback ok";
+        state.s3 = true; save();
+        $("s3-next").disabled = false;
+      } else {
+        fb.textContent = "✗ 再想：120 是加價後的數，20% 是原價的 20%。用 120 去乘 0.8，基數已經換了。";
+        fb.className = "feedback no";
+      }
+    });
+  });
+
+  /* Step 4 */
+  function setS4(key, ok, correctText) {
+    var fb = $(key + "-fb");
+    if (ok) {
+      fb.textContent = "✓ 正確。" + correctText;
+      fb.className = "feedback ok";
+      state.s4[key] = true; save();
+    } else {
+      fb.textContent = "✗ 再試一次。" + correctText;
+      fb.className = "feedback no";
+    }
+  }
+
+  $("s4a-btn").addEventListener("click", function () {
+    var v = Number($("s4a").value);
+    setS4("s4a", Math.abs(v - 80) < 0.01, "100 ÷ 1.25 = 80。");
+  });
+  $("s4a").addEventListener("keydown", function (e) { if (e.key === "Enter") $("s4a-btn").click(); });
+
+  $("s4b-btn").addEventListener("click", function () {
+    var raw = $("s4b").value.replace("%", "").trim();
+    var v = Number(raw);
+    setS4("s4b", Math.abs(v - 25) < 0.01, "盈利 = (100 − 80) ÷ 成本 80 = 25%。");
+  });
+  $("s4b").addEventListener("keydown", function (e) { if (e.key === "Enter") $("s4b-btn").click(); });
+
+  document.querySelectorAll("#s4c-opts .opt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#s4c-opts .opt").forEach(function (x) { x.classList.remove("sel"); });
+      b.classList.add("sel");
+      var fb = $("s4c-fb");
+      if (b.getAttribute("data-k") === "C") {
+        fb.textContent = "✓ 正確。×1.1 × 0.9 = 0.99，比原價低 1%。";
+        fb.className = "feedback ok";
+        state.s4.c = true; save();
+      } else {
+        fb.textContent = "✗ 不是 +10% 再 −10% 互相抵消。試用 $100：×1.1 = $110，再 ×0.9 = $99。";
+        fb.className = "feedback no";
+      }
+    });
+  });
+
+  /* Step 5 code */
+  function lessonCode() {
+    var raw = "aimedu-lesson-1-s2" + (state.s2 ? 1 : 0) + "-s3" + (state.s3 ? 1 : 0) +
+      "-s4" + (state.s4.a ? 1 : 0) + (state.s4.b ? 1 : 0) + (state.s4.c ? 1 : 0);
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return "AIM-L-" + (h >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(-4);
+  }
+
+  function onStep(target) {
+    if (target === 4) {
+      $("lesson-code").textContent = lessonCode();
+      aimTrack("lesson_complete", { s2: state.s2, s3: state.s3, s4: state.s4 });
+    }
+    show(target);
+  }
+
+  document.querySelectorAll("[data-next]").forEach(function (b) {
+    b.addEventListener("click", function () { onStep(Number(b.getAttribute("data-next"))); });
+  });
+  document.querySelectorAll("[data-back]").forEach(function (b) {
+    b.addEventListener("click", function () { show(Number(b.getAttribute("data-back"))); });
+  });
+
+  /* restore */
+  if (state.step > 0 && state.step < 4) {
+    if (state.s2) $("s2-next").disabled = false;
+    if (state.s3) $("s3-next").disabled = false;
+    show(state.step);
+  } else if (state.s2) {
+    $("s2-next").disabled = false;
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+pilot/shots/
+.DS_Store
+Thumbs.db
+*.log
+
+# internal working docs — not published
+strategy/
+research/
+outreach/
+pilot/

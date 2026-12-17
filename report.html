@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的診斷報告 · AIM-Edu</title>
+<meta name="description" content="AIM-Edu DSE 數學診斷報告：你卡在哪一層、重複犯的錯、今晚 10 分鐘可以做的事。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">AIM<span>-Edu</span></a>
+    <nav class="site-nav">
+      <a href="diagnostic.html">重新診斷</a>
+      <a href="about.html">關於</a>
+      <a href="https://github.com/alex10change/AIM-Edu" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="report-root" style="padding-top:34px">
+
+  <span class="eyebrow">DSE 數學（必修）· 百分數、比例與率</span>
+  <h1 style="font-size:clamp(1.7rem,4vw,2.3rem)">你的診斷報告</h1>
+
+  <div class="card">
+    <div class="score"><b id="score-num">–</b><span id="score-band"></span></div>
+    <div class="meta"><span>20 題原創診斷</span><span>8 個節點</span></div>
+  </div>
+
+  <div class="card">
+    <h2>節點掌握度</h2>
+    <div id="nodes"></div>
+    <p class="small" style="margin-top:12px">一個節點答對 2/3 以上才算「已掌握」。右邊是你在該節點答對的題數。</p>
+  </div>
+
+  <div class="card">
+    <h2>你卡在哪裡</h2>
+    <div id="diagnosis"></div>
+  </div>
+
+  <div class="card">
+    <h2>你重複犯的錯</h2>
+    <div id="errors"></div>
+  </div>
+
+  <div class="card" style="background:#fffdf6">
+    <h2>今晚 10 分鐘</h2>
+    <p id="tonight">–</p>
+    <p class="small">不需要開電腦。做完之後，你明日上互動課會快很多。</p>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <h2>下一步：12 分鐘互動課</h2>
+    <p>針對你的卡點，用拖曳同畫圖講一次，再即場做 3 題。</p>
+    <p><a class="btn" id="lesson-link" href="lesson.html">開始第一課 →</a></p>
+    <p class="small">免費 · 不用註冊 · 約 12 分鐘</p>
+  </div>
+
+  <div class="card">
+    <h3>你的完成代碼</h3>
+    <p><span class="code" id="code">AIM-XXXX</span></p>
+    <p class="small">把這頁截圖，或複製代碼，DM 給我們的 Instagram / Threads。我們會用你真實的錯題改下一版課程。</p>
+    <p><button class="btn ghost small" type="button" onclick="aimCopyReport()">複製報告摘要</button> <span class="small" id="copy-note"></span></p>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>AIM-Edu · 免費、開源。診斷結果只存在你的瀏覽器。題目原創，不隸屬 HKEAA 或任何考試局。</p>
+  </div>
+</footer>
+
+<script src="data/questions.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  aimRenderReport();
+  aimTrack("report_view", {});
+})();
+</script>
+</body>
+</html>
