@@ -14,8 +14,7 @@
 - `data/questions.js` — 題庫（20 題，含干擾項→錯因編碼）
 - `js/app.js` — 評分、報告生成、完成代碼
 - `assets/style.css` — 樣式
-- `content/` — 72 小時傳播文案
-- `pilot/` — 目標、追蹤表、私訊腳本
+- `tests/test-scoring.js` — 評分邏輯測試（`node tests/test-scoring.js`）
 
 ## 本地跑
 
