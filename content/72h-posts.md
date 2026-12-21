@@ -96,6 +96,8 @@ AIM-Edu 免費 20 題診斷，搵出你 DSE 數學卡喺邊一層，再上針對
 
 ## 4. 診斷 CTA 帖（IG / Threads）
 
+**圖（輪播順序，1080×1350）**：`card1-80-plus-minus.png` → `card2-3over8.png` → `card3-diagnostic.png`（v2 版面）→ `card5-adaptive-lessons.png`（3 節互動課）→ `card4-mock.png`
+
 **Caption**：
 
 5 分鐘，搵出你 DSE 數學卡喺邊一層。
