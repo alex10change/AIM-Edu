@@ -101,9 +101,11 @@
       <p class="feedback" id="s4c-fb"></p>
     </div>
 
+    <p class="small" id="s4-status">仲有 3 題未答啱。3 題全對先可以完成第一課。</p>
+
     <div class="actions">
       <button class="btn ghost small" type="button" data-back="2">← 上一步</button>
-      <button class="btn" type="button" data-next="4" id="s4-next">完成第一課 →</button>
+      <button class="btn" type="button" data-next="4" id="s4-next" disabled>完成第一課 →</button>
     </div>
   </section>
 
@@ -115,10 +117,11 @@
     <div class="card">
       <h3>你的完成代碼</h3>
       <p><span class="code" id="lesson-code">AIM-L-XXXX</span></p>
-      <p class="small">截圖這個畫面，DM 給我們的 IG / Threads。我們會用你真實的完成情況，決定下一課教什麼。</p>
+      <p class="small">截圖這個畫面，或複製完成摘要，DM 給我們的 Reddit <b>u/aimedu_hk</b>（IG @aimedu.hk 審核中）。我們會用你真實的完成情況，決定下一課教什麼。</p>
+      <p><button class="btn ghost small" type="button" id="lesson-copy">複製完成摘要</button> <span class="small" id="lesson-copy-note"></span></p>
     </div>
-    <p><a class="btn" href="diagnostic.html">去做 20 題診斷 →</a></p>
-    <p class="small" style="margin-top:10px">未做診斷？做完會話你知，這一課是否你真正需要的卡點。</p>
+    <p><a class="btn" id="lesson-cta" href="diagnostic.html">去做 20 題診斷 →</a></p>
+    <p class="small" style="margin-top:10px" id="lesson-cta-note">未做診斷？做完你會知，這一課是否你真正需要的卡點。</p>
   </section>
 </main>
 
@@ -204,7 +207,7 @@
 
   /* Step 4 */
   function setS4(key, ok, correctText) {
-    var fb = $(key + "-fb");
+    var fb = $("s4" + key + "-fb");
     if (ok) {
       fb.textContent = "✓ 正確。" + correctText;
       fb.className = "feedback ok";
@@ -213,18 +216,28 @@
       fb.textContent = "✗ 再試一次。" + correctText;
       fb.className = "feedback no";
     }
+    updateS4();
+  }
+
+  function updateS4() {
+    var keys = ["a", "b", "c"];
+    var left = keys.filter(function (k) { return !state.s4[k]; }).length;
+    $("s4-next").disabled = left > 0;
+    $("s4-status").textContent = left
+      ? "仲有 " + left + " 題未答啱。3 題全對先可以完成第一課。"
+      : "3 題全對，可以完成第一課。";
   }
 
   $("s4a-btn").addEventListener("click", function () {
     var v = Number($("s4a").value);
-    setS4("s4a", Math.abs(v - 80) < 0.01, "100 ÷ 1.25 = 80。");
+    setS4("a", Math.abs(v - 80) < 0.01, "100 ÷ 1.25 = 80。");
   });
   $("s4a").addEventListener("keydown", function (e) { if (e.key === "Enter") $("s4a-btn").click(); });
 
   $("s4b-btn").addEventListener("click", function () {
     var raw = $("s4b").value.replace("%", "").trim();
     var v = Number(raw);
-    setS4("s4b", Math.abs(v - 25) < 0.01, "盈利 = (100 − 80) ÷ 成本 80 = 25%。");
+    setS4("b", Math.abs(v - 25) < 0.01, "盈利 = (100 − 80) ÷ 成本 80 = 25%。");
   });
   $("s4b").addEventListener("keydown", function (e) { if (e.key === "Enter") $("s4b-btn").click(); });
 
@@ -241,6 +254,7 @@
         fb.textContent = "✗ 不是 +10% 再 −10% 互相抵消。試用 $100：×1.1 = $110，再 ×0.9 = $99。";
         fb.className = "feedback no";
       }
+      updateS4();
     });
   });
 
@@ -253,9 +267,42 @@
     return "AIM-L-" + (h >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(-4);
   }
 
+  function summaryText() {
+    var lines = ["AIM-Edu 第一課（N2 百分數的基數）完成", "完成代碼：" + lessonCode()];
+    var diag = aimLoad(AIM_KEY);
+    if (diag) {
+      var r = aimCompute(diag);
+      lines.push("診斷：" + r.correct + "/" + r.total + "；卡點：" + (r.firstWeak ? r.firstWeak.node.id + " " + r.firstWeak.node.name : "全部通過"));
+      lines.push("報告準確度：" + aimFeedbackText());
+    }
+    return lines.join("\n");
+  }
+
+  function renderDone() {
+    $("lesson-code").textContent = lessonCode();
+    var diag = aimLoad(AIM_KEY);
+    if (diag) {
+      $("lesson-cta").textContent = "返回你的診斷報告 →";
+      $("lesson-cta").href = "report.html";
+      $("lesson-cta-note").textContent = "做完第一課，返去報告睇下仲有邊個節點要補。";
+    }
+  }
+
+  $("lesson-copy").addEventListener("click", function () {
+    var note = $("lesson-copy-note");
+    function done(ok) {
+      note.textContent = ok ? "已複製。貼去 Reddit DM u/aimedu_hk。" : "複製失敗，請截圖。";
+      note.style.color = ok ? "var(--good)" : "var(--bad)";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summaryText()).then(function () { done(true); }).catch(function () { done(false); });
+    } else { done(false); }
+  });
+
   function onStep(target) {
     if (target === 4) {
-      $("lesson-code").textContent = lessonCode();
+      if (!(state.s4.a && state.s4.b && state.s4.c)) return;
+      renderDone();
       aimTrack("lesson_complete", { s2: state.s2, s3: state.s3, s4: state.s4 });
     }
     show(target);
@@ -269,12 +316,14 @@
   });
 
   /* restore */
-  if (state.step > 0 && state.step < 4) {
-    if (state.s2) $("s2-next").disabled = false;
-    if (state.s3) $("s3-next").disabled = false;
-    show(state.step);
-  } else if (state.s2) {
-    $("s2-next").disabled = false;
+  $("s2-next").disabled = !state.s2;
+  $("s3-next").disabled = !state.s3;
+  updateS4();
+  if (state.step >= 4 && state.s4.a && state.s4.b && state.s4.c) {
+    renderDone();
+    show(4);
+  } else if (state.step > 0) {
+    show(Math.min(state.step, 3));
   }
 })();
 </script>

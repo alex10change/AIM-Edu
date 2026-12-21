@@ -53,17 +53,28 @@
     <p class="small">不需要開電腦。做完之後，你明日上互動課會快很多。</p>
   </div>
 
-  <div class="card" style="text-align:center">
-    <h2>下一步：12 分鐘互動課</h2>
-    <p>針對你的卡點，用拖曳同畫圖講一次，再即場做 3 題。</p>
+  <div class="card" id="feedback-card">
+    <h3>呢份報告有冇講中你嘅卡點？</h3>
+    <p class="small">撳一個掣，幫我們知邊度要改。只存喺你部機，會連同代碼放入「複製報告摘要」。</p>
+    <div class="fb-btns">
+      <button class="btn ghost small" type="button" data-fb="yes" aria-pressed="false">有講中</button>
+      <button class="btn ghost small" type="button" data-fb="no" aria-pressed="false">唔係好準</button>
+    </div>
+    <p class="small" id="feedback-note" hidden></p>
+  </div>
+
+  <div class="card" style="text-align:center" id="next-card">
+    <span class="eyebrow" id="lesson-eyebrow">下一步</span>
+    <h2 id="lesson-title">12 分鐘互動課</h2>
+    <p id="lesson-desc">針對你的卡點，用拖曳同畫圖講一次，再即場做 3 題。</p>
     <p><a class="btn" id="lesson-link" href="lesson.html">開始第一課 →</a></p>
-    <p class="small">免費 · 不用註冊 · 約 12 分鐘</p>
+    <p class="small" id="lesson-note">免費 · 不用註冊 · 約 12 分鐘</p>
   </div>
 
   <div class="card">
     <h3>你的完成代碼</h3>
     <p><span class="code" id="code">AIM-XXXX</span></p>
-    <p class="small">把這頁截圖，或複製代碼，DM 給我們的 Instagram / Threads。我們會用你真實的錯題改下一版課程。</p>
+    <p class="small">把這頁截圖，或複製摘要，DM 給我們的 Reddit <b>u/aimedu_hk</b>（IG @aimedu.hk 審核中）。我們會用你真實的錯題改下一版課程。</p>
     <p><button class="btn ghost small" type="button" onclick="aimCopyReport()">複製報告摘要</button> <span class="small" id="copy-note"></span></p>
   </div>
 
@@ -81,6 +92,35 @@
 (function () {
   aimRenderReport();
   aimTrack("report_view", {});
+
+  /* one-tap accuracy feedback, stored locally and included in the copied summary */
+  var fb = aimGetFeedback();
+  var note = document.getElementById("feedback-note");
+  var btns = document.querySelectorAll("[data-fb]");
+  function paint() {
+    btns.forEach(function (b) {
+      var on = b.getAttribute("data-fb") === fb;
+      b.classList.toggle("sel", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (note) {
+      note.hidden = !fb;
+      note.textContent = fb === "yes"
+        ? "多謝。撳「複製報告摘要」會連「有講中」同代碼一齊複製。"
+        : fb === "no"
+          ? "多謝你講真話。複製摘要時會標明「唔係好準」，幫我們知邊度要改。"
+          : "";
+    }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      fb = b.getAttribute("data-fb");
+      aimSave(AIM_FEEDBACK_KEY, fb);
+      aimTrack("report_feedback", { value: fb });
+      paint();
+    });
+  });
+  paint();
 })();
 </script>
 </body>

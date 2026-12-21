@@ -14,6 +14,32 @@ const AIM_TONIGHT = {
   N8: "用 100 元做實驗：先加 20%，再減 20%，看看最後是多少；用乘數 1.2 × 0.8 = 0.96 解釋。"
 };
 
+const AIM_FEEDBACK_KEY = "aimedu_report_feedback_v1";
+
+/* Which interactive lesson a report should send each weak node to.
+ * kind: "exact"  = the lesson teaches this node directly
+ *       "prereq" = the lesson teaches the first prerequisite layer
+ * N7 intentionally has no entry yet: no interactive lesson covers multi-step modelling. */
+const AIM_LESSONS = {
+  N1: { href: "lesson-fdp.html", title: "第一課（N1）：分數、小數、百分數互化", kind: "exact", prereq: null },
+  N2: { href: "lesson.html", title: "第一課（N2）：百分數的基數", kind: "exact", prereq: null },
+  N3: { href: "lesson.html", title: "先修課（N2）：百分數的基數", kind: "prereq", prereq: "百分數的基數" },
+  N4: { href: "lesson.html", title: "先修課（N2）：百分數的基數", kind: "prereq", prereq: "百分數的基數" },
+  N5: { href: "lesson-ratio.html", title: "第一課（N5）：比與比例", kind: "exact", prereq: null },
+  N6: { href: "lesson-ratio.html", title: "先修課（N5）：比與比例", kind: "prereq", prereq: "比與比例" },
+  N8: { href: "lesson.html", title: "先修課（N2）：百分數的基數", kind: "prereq", prereq: "百分數的基數" }
+};
+
+function aimGetFeedback() {
+  const v = aimLoad(AIM_FEEDBACK_KEY);
+  return v === "yes" || v === "no" ? v : null;
+}
+
+function aimFeedbackText() {
+  const v = aimGetFeedback();
+  return v === "yes" ? "有講中" : v === "no" ? "唔係好準" : "未答";
+}
+
 function aimLoad(key) {
   try { return JSON.parse(localStorage.getItem(key) || "null"); }
   catch (e) { return null; }
@@ -138,8 +164,43 @@ function aimRenderReport() {
   const tonight = document.getElementById("tonight");
   if (tonight && weak) tonight.textContent = AIM_TONIGHT[weak.node.id] || "";
 
+  /* Adaptive next-step card: never send a student to a lesson that isn't theirs. */
+  const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
   const lessonLink = document.getElementById("lesson-link");
-  if (lessonLink && weak) lessonLink.href = "lesson.html?node=" + weak.node.id;
+  if (weak && lessonLink) {
+    const L = AIM_LESSONS[weak.node.id];
+    if (L) {
+      setText("lesson-eyebrow", L.kind === "exact" ? "下一步 · 針對你的卡點" : "下一步 · 先修課");
+      setText("lesson-title", L.title);
+      if (L.kind === "exact") {
+        setText("lesson-desc", "你的第一個卡點是「" + weak.node.name + "」。這一課由最基本開始，邊拖邊做，約 12 分鐘。");
+        lessonLink.textContent = "開始這一課 →";
+        setText("lesson-note", "免費 · 不用註冊 · 約 12 分鐘 · 有 3 題即場練習");
+      } else {
+        setText("lesson-desc", "你的第一個卡點是「" + weak.node.name + "」。它建基於「" + L.prereq + "」——先補這個先修，再返去做 " + weak.node.id + " 的題目。");
+        lessonLink.textContent = "先上先修課 →";
+        setText("lesson-note", "免費 · 不用註冊 · 約 12 分鐘 · 先修課，不是通用課程");
+      }
+      lessonLink.href = L.href;
+      lessonLink.hidden = false;
+    } else {
+      setText("lesson-eyebrow", "下一步 · 互動課");
+      setText("lesson-title", "你的卡點：" + weak.node.name);
+      setText("lesson-desc", "第一版互動課暫未覆蓋 " + weak.node.id + "。先做下面「今晚 10 分鐘」的練習；複製報告 DM 給我們，我們會優先補這一課。");
+      lessonLink.textContent = "重溫先修：百分數的基數（可選） →";
+      lessonLink.href = "lesson.html";
+      setText("lesson-note", "可選 · 約 12 分鐘 · N2 先修");
+      lessonLink.hidden = false;
+    }
+  } else if (!weak && lessonLink) {
+    setText("lesson-eyebrow", "下一步 · 你已通過全部節點");
+    setText("lesson-title", "不需要補底課");
+    setText("lesson-desc", "你的第一個弱點不在這 20 題裡。下一步是 7 日後同 30 日後各重做一次診斷，確認唔係即時記得。");
+    lessonLink.textContent = "7 日後重做一次 →";
+    lessonLink.href = "diagnostic.html";
+    setText("lesson-note", "今日唔需要再操；到時先好重做。");
+    lessonLink.hidden = false;
+  }
 
   return r;
 }
@@ -148,18 +209,21 @@ function aimCopyReport() {
   const r = aimRenderReport();
   if (!r) return;
   const weak = r.firstWeak ? r.firstWeak.node.name : "全部通過";
+  const weakId = r.firstWeak ? r.firstWeak.node.id + " · " : "";
+  const topErr = r.topErrors.length ? r.topErrors.map(e => e.code + "×" + e.count).join("、") : "無";
   const text = [
     "AIM-Edu DSE 數學診斷",
     `分數：${r.correct}/${r.total}（${r.band}）`,
-    `卡點：${weak}`,
-    `代碼：${aimCode(r)}`,
-    "免費、開源：AIM-Edu"
+    `卡點：${weakId}${weak}`,
+    `重複錯：${topErr}`,
+    `報告準確度：${aimFeedbackText()}`,
+    `代碼：${aimCode(r)}`
   ].join("\n");
 
   const done = (ok) => {
     const el = document.getElementById("copy-note");
     if (el) {
-      el.textContent = ok ? "已複製，貼到 IG / Threads DM 就可以。" : "複製失敗，請手動截圖。";
+      el.textContent = ok ? "已複製。貼去 Reddit DM u/aimedu_hk 就可以。" : "複製失敗，請手動截圖。";
       el.style.color = ok ? "var(--good)" : "var(--bad)";
     }
   };

@@ -286,14 +286,50 @@ footer.site a { color: var(--muted); }
   color: var(--muted);
 }
 input[type="range"] { width: 100%; margin-top: 18px; accent-color: var(--accent); }
-input[type="number"] {
-  width: 120px;
+input[type="number"], input[type="text"] {
+  width: 150px;
   padding: 10px 12px;
   font: inherit;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fff;
+  color: var(--ink);
 }
+input[type="number"]:focus, input[type="text"]:focus {
+  outline: 2px solid rgba(15, 92, 77, .25);
+  border-color: var(--accent);
+}
+
+/* Lesson interactive visuals */
+.hundred {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  max-width: 300px;
+  margin: 4px auto 16px;
+}
+.hundred i {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: #efece3;
+  border-radius: 3px;
+}
+.hundred i.on { background: var(--accent); }
+.ratio-bar {
+  display: flex;
+  height: 58px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 4px 0 14px;
+  font-size: .85rem;
+  font-weight: 700;
+  color: #fff;
+}
+.ratio-bar .a { background: var(--accent); display: grid; place-items: center; padding: 0 4px; text-align: center; }
+.ratio-bar .b { background: var(--gold); display: grid; place-items: center; padding: 0 4px; text-align: center; }
+
+.fb-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 4px; }
+.fb-btns .btn.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
 .feedback { margin-top: 12px; font-size: .95rem; min-height: 1.6em; }
 .feedback.ok { color: var(--good); }
 .feedback.no { color: var(--bad); }

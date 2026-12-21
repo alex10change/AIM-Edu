@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一課（N5）：比與比例 · AIM-Edu</title>
+<meta name="description" content="互動課：用一條分份 bar 同兩步計算，講清楚比與比例，再即場做 3 題。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">AIM<span>-Edu</span></a>
+    <nav class="site-nav">
+      <a href="diagnostic.html">診斷</a>
+      <a href="report.html">報告</a>
+      <a href="about.html">關於</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:34px">
+  <div class="progress"><i id="bar" style="width:20%"></i></div>
+  <div class="qnum" id="stepnum">第 1 步 / 5</div>
+
+  <!-- STEP 1 -->
+  <section class="step on" data-step="0">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">比，講的是「份數」。</h1>
+    <p class="lede">A : B = 2 : 3。拖一拖總數，睇下兩邊點分。</p>
+
+    <div class="bar-stage">
+      <div class="ratio-bar" aria-hidden="true">
+        <div class="a" id="ratio-a" style="flex:2">A · 2 份</div>
+        <div class="b" id="ratio-b" style="flex:3">B · 3 份</div>
+      </div>
+      <label class="small" for="total-slider">總數：<b id="total-label">$100</b></label>
+      <input type="range" id="total-slider" min="50" max="250" step="10" value="100" aria-label="總數">
+      <p style="margin:10px 0 4px"><b id="ratio-readout">總數 $100 → 共 5 份，每份 $20；A = $40，B = $60</b></p>
+      <p class="small" id="ratio-formula">每份 = 總數 ÷ (2 + 3) = $100 ÷ 5 = $20</p>
+    </div>
+
+    <p>「2 : 3」不是 A = 2、B = 3，而是 <b>A 佔 2 份、B 佔 3 份，總共 5 份</b>。先加總份數，再求每份。</p>
+    <div class="actions"><span></span><button class="btn" type="button" data-next="1">下一步 →</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-step="1">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">知一部分，求另一部分。</h1>
+    <p>A : B = 3 : 5。若 <b>A = 12</b>，B 是多少？</p>
+    <p><input type="text" id="l5-s2-input" inputmode="decimal" placeholder="B = ?"> <button class="btn small" type="button" id="l5-s2-check">檢查</button></p>
+    <p class="feedback" id="l5-s2-fb"></p>
+    <p><button class="btn ghost small" type="button" id="l5-s2-hint">給我提示</button></p>
+    <p class="small" id="l5-s2-hint-text" hidden>A 的 3 份 = 12，所以 1 份 = 12 ÷ 3。B 有 5 份。</p>
+    <div class="actions">
+      <button class="btn ghost small" type="button" data-back="0">← 上一步</button>
+      <button class="btn" type="button" data-next="2" id="l5-s2-next" disabled>下一步 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-step="2">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">最常見的錯：把比的方向倒轉。</h1>
+    <p>A : B = 3 : 5，A = 12。有學生計 <b>12 × 3/5 = 7.2</b> 當成 B。錯在哪裡？</p>
+    <div class="opts" id="l5-s3-opts">
+      <button class="opt" type="button" data-k="A"><span class="k">A</span><span>A 佔 3 份、B 佔 5 份；B 比 A 多，應該是 12 ÷ 3 × 5 = 20</span></button>
+      <button class="opt" type="button" data-k="B"><span class="k">B</span><span>12 × 3/5 冇錯，答案 7.2 只是小數</span></button>
+      <button class="opt" type="button" data-k="C"><span class="k">C</span><span>應該 12 × 5 = 60，因為 B 是 5</span></button>
+      <button class="opt" type="button" data-k="D"><span class="k">D</span><span>比例只是大概，不能算出 B</span></button>
+    </div>
+    <p class="feedback" id="l5-s3-fb"></p>
+    <div class="actions">
+      <button class="btn ghost small" type="button" data-back="1">← 上一步</button>
+      <button class="btn" type="button" data-next="3" id="l5-s3-next" disabled>下一步 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-step="3">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">到你做：3 題。</h1>
+
+    <div class="card">
+      <p><b>1.</b> $240 按 2 : 3 : 5 分給甲、乙、丙，丙得多少？</p>
+      <p><input type="text" id="l5-s4a" inputmode="decimal" placeholder="例如 $120"> <button class="btn small" type="button" id="l5-s4a-btn">檢查</button></p>
+      <p class="feedback" id="l5-s4a-fb"></p>
+    </div>
+
+    <div class="card">
+      <p><b>2.</b> 地圖比例 1 : 50000，圖上 4 cm 代表實際多少 km？</p>
+      <p><input type="text" id="l5-s4b" inputmode="decimal" placeholder="例如 2 km"> <button class="btn small" type="button" id="l5-s4b-btn">檢查</button></p>
+      <p class="feedback" id="l5-s4b-fb"></p>
+    </div>
+
+    <div class="card">
+      <p><b>3.</b> A : B = 4 : 7，若 B = 21，A 是多少？</p>
+      <p><input type="text" id="l5-s4c" inputmode="decimal" placeholder="A = ?"> <button class="btn small" type="button" id="l5-s4c-btn">檢查</button></p>
+      <p class="feedback" id="l5-s4c-fb"></p>
+    </div>
+
+    <p class="small" id="l5-s4-status">仲有 3 題未答啱。3 題全對先可以完成第一課。</p>
+
+    <div class="actions">
+      <button class="btn ghost small" type="button" data-back="2">← 上一步</button>
+      <button class="btn" type="button" data-next="4" id="l5-s4-next" disabled>完成第一課 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-step="4">
+    <span class="eyebrow">第一課完成 · N5</span>
+    <h1 style="font-size:clamp(1.7rem,4vw,2.3rem)">先找「1 份」，再乘份數。</h1>
+    <p class="lede">無論是分錢、比例尺定是食譜，做法都一樣。</p>
+    <div class="card">
+      <p><b>知總數</b>：每份 = 總數 ÷ 總份數。<br><span class="small">例：$240 按 2 : 3 : 5 → 總共 10 份，每份 $24。</span></p>
+      <p><b>知一部分</b>：每份 = 那部分 ÷ 它的份數。<br><span class="small">例：A : B = 3 : 5，A = 12 → 每份 = 12 ÷ 3 = 4 → B = 5 × 4 = 20。</span></p>
+      <p><b>比例尺 1 : n</b>：實際 = 圖上 × n（記得單位：1 km = 100,000 cm）。</p>
+    </div>
+    <div class="card">
+      <h3>你的完成代碼</h3>
+      <p><span class="code" id="lesson-code">AIM-L5-XXXX</span></p>
+      <p class="small">截圖這個畫面，或複製完成摘要，DM 給我們的 Reddit <b>u/aimedu_hk</b>（IG @aimedu.hk 審核中）。我們會用你真實的完成情況，決定下一課教什麼。</p>
+      <p><button class="btn ghost small" type="button" id="lesson-copy">複製完成摘要</button> <span class="small" id="lesson-copy-note"></span></p>
+    </div>
+    <p><a class="btn" id="lesson-cta" href="diagnostic.html">去做 20 題診斷 →</a></p>
+    <p class="small" style="margin-top:10px" id="lesson-cta-note">未做診斷？做完你會知，這一課是否你真正需要的卡點。</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>AIM-Edu · 免費、開源 · 題目原創</p>
+  </div>
+</footer>
+
+<script src="data/questions.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var KEY = "aimedu_lesson_ratio_v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var state = aimLoad(KEY) || { step: 0, s2: false, s3: false, s4: { a: false, b: false, c: false } };
+  if (!state.s4) state.s4 = { a: false, b: false, c: false };
+
+  function save() { aimSave(KEY, state); }
+
+  function show(n) {
+    state.step = n;
+    save();
+    document.querySelectorAll(".step").forEach(function (el) {
+      el.classList.toggle("on", Number(el.getAttribute("data-step")) === n);
+    });
+    $("stepnum").textContent = "第 " + (n + 1) + " 步 / 5";
+    $("bar").style.width = ((n + 1) / 5 * 100) + "%";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* Step 1: ratio bar */
+  function drawRatio() {
+    var total = Number($("total-slider").value);
+    var part = total / 5;
+    $("total-label").textContent = "$" + total;
+    $("ratio-a").textContent = "A · 2 份 = $" + (part * 2);
+    $("ratio-b").textContent = "B · 3 份 = $" + (part * 3);
+    $("ratio-readout").textContent = "總數 $" + total + " → 共 5 份，每份 $" + part + "；A = $" + (part * 2) + "，B = $" + (part * 3);
+    $("ratio-formula").textContent = "每份 = 總數 ÷ (2 + 3) = $" + total + " ÷ 5 = $" + part;
+  }
+  $("total-slider").addEventListener("input", drawRatio);
+  drawRatio();
+
+  /* Step 2 */
+  function readNum(id) { return Number($(id).value.replace(/[^0-9.\-]/g, "")); }
+  function checkS2() {
+    var raw = $("l5-s2-input").value.trim();
+    var v = readNum("l5-s2-input");
+    var fb = $("l5-s2-fb");
+    if (raw === "" || isNaN(v)) {
+      fb.textContent = "先輸入一個數。";
+      fb.className = "feedback no";
+      return;
+    }
+    if (Math.abs(v - 20) < 0.01) {
+      fb.textContent = "✓ 正確。A 的 3 份 = 12 → 1 份 = 12 ÷ 3 = 4；B 有 5 份 = 5 × 4 = 20。";
+      fb.className = "feedback ok";
+      state.s2 = true; save();
+      $("l5-s2-next").disabled = false;
+      aimTrack("lesson_ratio_s2_ok", {});
+    } else if (Math.abs(v - 7.2) < 0.01) {
+      fb.textContent = "✗ 7.2 是把方向倒轉了：A 才是 3 份、B 是 5 份，B 應該比 A 大。";
+      fb.className = "feedback no";
+    } else {
+      fb.textContent = "✗ 不是 " + v + "。先問：A 的 12 對應邊個「份數」？";
+      fb.className = "feedback no";
+    }
+  }
+  $("l5-s2-check").addEventListener("click", checkS2);
+  $("l5-s2-input").addEventListener("keydown", function (e) { if (e.key === "Enter") checkS2(); });
+  $("l5-s2-hint").addEventListener("click", function () { $("l5-s2-hint-text").hidden = false; });
+
+  /* Step 3 */
+  document.querySelectorAll("#l5-s3-opts .opt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#l5-s3-opts .opt").forEach(function (x) { x.classList.remove("sel"); });
+      b.classList.add("sel");
+      var fb = $("l5-s3-fb");
+      if (b.getAttribute("data-k") === "A") {
+        fb.textContent = "✓ 正確。12 是 A 的 3 份，不是整體。先除以 3 得每份 4，再乘 B 的 5 份 = 20。";
+        fb.className = "feedback ok";
+        state.s3 = true; save();
+        $("l5-s3-next").disabled = false;
+      } else {
+        fb.textContent = "✗ 再想：A : B = 3 : 5，B 比 A 多。12 對應的是 A 的 3 份。";
+        fb.className = "feedback no";
+      }
+    });
+  });
+
+  /* Step 4 */
+  function set4(key, ok, okText, noText) {
+    var fb = $("l5-s4" + key + "-fb");
+    if (ok) {
+      fb.textContent = "✓ 正確。" + okText;
+      fb.className = "feedback ok";
+      state.s4[key] = true; save();
+    } else {
+      fb.textContent = "✗ 再試一次。" + noText;
+      fb.className = "feedback no";
+    }
+    update4();
+  }
+  function update4() {
+    var keys = ["a", "b", "c"];
+    var left = keys.filter(function (k) { return !state.s4[k]; }).length;
+    $("l5-s4-next").disabled = left > 0;
+    $("l5-s4-status").textContent = left
+      ? "仲有 " + left + " 題未答啱。3 題全對先可以完成第一課。"
+      : "3 題全對，可以完成第一課。";
+  }
+  $("l5-s4a-btn").addEventListener("click", function () {
+    set4("a", Math.abs(readNum("l5-s4a") - 120) < 0.01, "2 + 3 + 5 = 10 份；$240 ÷ 10 = $24 一份；丙 5 份 = $120。", "先加總份數：2 + 3 + 5 = 10；$240 ÷ 10 = 每份 $24；丙佔 5 份。");
+  });
+  $("l5-s4a").addEventListener("keydown", function (e) { if (e.key === "Enter") $("l5-s4a-btn").click(); });
+  $("l5-s4b-btn").addEventListener("click", function () {
+    set4("b", Math.abs(readNum("l5-s4b") - 2) < 0.01, "4 × 50000 = 200000 cm = 2 km。", "4 × 50000 = 200000 cm；1 km = 100000 cm，所以 200000 cm = ? km");
+  });
+  $("l5-s4b").addEventListener("keydown", function (e) { if (e.key === "Enter") $("l5-s4b-btn").click(); });
+  $("l5-s4c-btn").addEventListener("click", function () {
+    set4("c", Math.abs(readNum("l5-s4c") - 12) < 0.01, "B 的 7 份 = 21 → 1 份 = 3；A 有 4 份 = 4 × 3 = 12。", "B 的 7 份 = 21 → 1 份 = 21 ÷ 7 = 3；A 有 4 份。");
+  });
+  $("l5-s4c").addEventListener("keydown", function (e) { if (e.key === "Enter") $("l5-s4c-btn").click(); });
+
+  /* Completion */
+  function lessonCode() {
+    var raw = "aimedu-lesson-ratio-v1-s2" + (state.s2 ? 1 : 0) + "-s3" + (state.s3 ? 1 : 0) +
+      "-s4" + (state.s4.a ? 1 : 0) + (state.s4.b ? 1 : 0) + (state.s4.c ? 1 : 0);
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return "AIM-L5-" + (h >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(-4);
+  }
+
+  function summaryText() {
+    var lines = ["AIM-Edu 第一課（N5 比與比例）完成", "完成代碼：" + lessonCode()];
+    var diag = aimLoad(AIM_KEY);
+    if (diag) {
+      var r = aimCompute(diag);
+      lines.push("診斷：" + r.correct + "/" + r.total + "；卡點：" + (r.firstWeak ? r.firstWeak.node.id + " " + r.firstWeak.node.name : "全部通過"));
+      lines.push("報告準確度：" + aimFeedbackText());
+    }
+    return lines.join("\n");
+  }
+
+  function renderDone() {
+    $("lesson-code").textContent = lessonCode();
+    var diag = aimLoad(AIM_KEY);
+    if (diag) {
+      $("lesson-cta").textContent = "返回你的診斷報告 →";
+      $("lesson-cta").href = "report.html";
+      $("lesson-cta-note").textContent = "做完第一課，返去報告睇下仲有邊個節點要補。";
+    }
+  }
+
+  $("lesson-copy").addEventListener("click", function () {
+    var note = $("lesson-copy-note");
+    function done(ok) {
+      note.textContent = ok ? "已複製。貼去 Reddit DM u/aimedu_hk。" : "複製失敗，請截圖。";
+      note.style.color = ok ? "var(--good)" : "var(--bad)";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summaryText()).then(function () { done(true); }).catch(function () { done(false); });
+    } else { done(false); }
+  });
+
+  function onStep(target) {
+    if (target === 4) {
+      if (!(state.s4.a && state.s4.b && state.s4.c)) return;
+      renderDone();
+      aimTrack("lesson_ratio_complete", { s2: state.s2, s3: state.s3, s4: state.s4 });
+    }
+    show(target);
+  }
+
+  document.querySelectorAll("[data-next]").forEach(function (b) {
+    b.addEventListener("click", function () { onStep(Number(b.getAttribute("data-next"))); });
+  });
+  document.querySelectorAll("[data-back]").forEach(function (b) {
+    b.addEventListener("click", function () { show(Number(b.getAttribute("data-back"))); });
+  });
+
+  /* restore */
+  $("l5-s2-next").disabled = !state.s2;
+  $("l5-s3-next").disabled = !state.s3;
+  update4();
+  if (state.step >= 4 && state.s4.a && state.s4.b && state.s4.c) {
+    renderDone();
+    show(4);
+  } else if (state.step > 0) {
+    show(Math.min(state.step, 3));
+  }
+})();
+</script>
+</body>
+</html>

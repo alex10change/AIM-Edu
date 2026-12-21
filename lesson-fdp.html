@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一課（N1）：分數、小數、百分數互化 · AIM-Edu</title>
+<meta name="description" content="互動課：用一百格同兩步計算，講清楚分數、小數、百分數互化，再即場做 3 題。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">AIM<span>-Edu</span></a>
+    <nav class="site-nav">
+      <a href="diagnostic.html">診斷</a>
+      <a href="report.html">報告</a>
+      <a href="about.html">關於</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:34px">
+  <div class="progress"><i id="bar" style="width:20%"></i></div>
+  <div class="qnum" id="stepnum">第 1 步 / 5</div>
+
+  <!-- STEP 1 -->
+  <section class="step on" data-step="0">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">百分數，其實是「分母 100」。</h1>
+    <p class="lede">拖一拖滑桿。百分數就是一百份入面佔幾份。</p>
+
+    <div class="bar-stage">
+      <div class="hundred" id="hundred" aria-hidden="true"></div>
+      <input type="range" id="pct-slider" min="0" max="100" step="1" value="35" aria-label="百分數">
+      <p style="margin:10px 0 4px"><b id="readout">35% = 35/100 = 0.35</b></p>
+    </div>
+
+    <p>所以：<b>百分數 → 小數</b>，除以 100（小數點向左移兩個位）；<b>小數 → 百分數</b>，乘以 100。</p>
+    <div class="actions"><span></span><button class="btn" type="button" data-next="1">下一步 →</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-step="1">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">分數去百分數：先除，再 × 100%。</h1>
+    <p><b>3/8</b> 化為百分數是多少？</p>
+    <p><input type="text" id="l1-s2-input" inputmode="decimal" placeholder="例如 37.5"> <button class="btn small" type="button" id="l1-s2-check">檢查</button> <span class="small">填 % 前的數字</span></p>
+    <p class="feedback" id="l1-s2-fb"></p>
+    <p><button class="btn ghost small" type="button" id="l1-s2-hint">給我提示</button></p>
+    <p class="small" id="l1-s2-hint-text" hidden>分數線就係除號：<b>分子 ÷ 分母</b>，然後 × 100%。即 3 ÷ 8 = ?</p>
+    <div class="actions">
+      <button class="btn ghost small" type="button" data-back="0">← 上一步</button>
+      <button class="btn" type="button" data-next="2" id="l1-s2-next" disabled>下一步 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-step="2">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">最常見的錯：除反了。</h1>
+    <p>有學生計 <b>3/8</b> 時寫成 <b>8 ÷ 3 = 2.667</b>，然後話係 266.7%。錯在哪裡？</p>
+    <div class="opts" id="l1-s3-opts">
+      <button class="opt" type="button" data-k="A"><span class="k">A</span><span>3/8 的分子是 3、分母是 8，應是 3 ÷ 8 = 0.375，即 37.5%</span></button>
+      <button class="opt" type="button" data-k="B"><span class="k">B</span><span>8 ÷ 3 冇錯，只係漏咗加 % 號</span></button>
+      <button class="opt" type="button" data-k="C"><span class="k">C</span><span>分數不可以化百分數，只可以化小數</span></button>
+      <button class="opt" type="button" data-k="D"><span class="k">D</span><span>應是 8 ÷ 3 × 100% = 266.7%，只是四捨五入問題</span></button>
+    </div>
+    <p class="feedback" id="l1-s3-fb"></p>
+    <div class="actions">
+      <button class="btn ghost small" type="button" data-back="1">← 上一步</button>
+      <button class="btn" type="button" data-next="3" id="l1-s3-next" disabled>下一步 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-step="3">
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem)">到你做：3 題。</h1>
+
+    <div class="card">
+      <p><b>1.</b> 0.35 化為百分數是多少？</p>
+      <p><input type="text" id="l1-s4a" inputmode="decimal" placeholder="例如 35%"> <button class="btn small" type="button" id="l1-s4a-btn">檢查</button></p>
+      <p class="feedback" id="l1-s4a-fb"></p>
+    </div>
+
+    <div class="card">
+      <p><b>2.</b> 12% 化為小數是多少？</p>
+      <p><input type="text" id="l1-s4b" inputmode="decimal" placeholder="例如 0.5"> <button class="btn small" type="button" id="l1-s4b-btn">檢查</button></p>
+      <p class="feedback" id="l1-s4b-fb"></p>
+    </div>
+
+    <div class="card">
+      <p><b>3.</b> 2/5 化為百分數是多少？</p>
+      <p><input type="text" id="l1-s4c" inputmode="decimal" placeholder="例如 40%"> <button class="btn small" type="button" id="l1-s4c-btn">檢查</button></p>
+      <p class="feedback" id="l1-s4c-fb"></p>
+    </div>
+
+    <p class="small" id="l1-s4-status">仲有 3 題未答啱。3 題全對先可以完成第一課。</p>
+
+    <div class="actions">
+      <button class="btn ghost small" type="button" data-back="2">← 上一步</button>
+      <button class="btn" type="button" data-next="4" id="l1-s4-next" disabled>完成第一課 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-step="4">
+    <span class="eyebrow">第一課完成 · N1</span>
+    <h1 style="font-size:clamp(1.7rem,4vw,2.3rem)">同一塊嘢，三種寫法。</h1>
+    <p class="lede">互化只有三個方向，全部由「分母 100」出發。</p>
+    <div class="card">
+      <p><b>分數 → 百分數</b>：分子 ÷ 分母 × 100%。<br><span class="small">例：3 ÷ 8 × 100% = 37.5%</span></p>
+      <p><b>小數 → 百分數</b>：× 100%。<br><span class="small">例：0.35 × 100% = 35%</span></p>
+      <p><b>百分數 → 小數</b>：÷ 100%。<br><span class="small">例：12% ÷ 100% = 0.12</span></p>
+    </div>
+    <div class="card">
+      <h3>你的完成代碼</h3>
+      <p><span class="code" id="lesson-code">AIM-L1-XXXX</span></p>
+      <p class="small">截圖這個畫面，或複製完成摘要，DM 給我們的 Reddit <b>u/aimedu_hk</b>（IG @aimedu.hk 審核中）。我們會用你真實的完成情況，決定下一課教什麼。</p>
+      <p><button class="btn ghost small" type="button" id="lesson-copy">複製完成摘要</button> <span class="small" id="lesson-copy-note"></span></p>
+    </div>
+    <p><a class="btn" id="lesson-cta" href="diagnostic.html">去做 20 題診斷 →</a></p>
+    <p class="small" style="margin-top:10px" id="lesson-cta-note">未做診斷？做完你會知，這一課是否你真正需要的卡點。</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>AIM-Edu · 免費、開源 · 題目原創</p>
+  </div>
+</footer>
+
+<script src="data/questions.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var KEY = "aimedu_lesson_fdp_v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var state = aimLoad(KEY) || { step: 0, s2: false, s3: false, s4: { a: false, b: false, c: false } };
+  if (!state.s4) state.s4 = { a: false, b: false, c: false };
+
+  function save() { aimSave(KEY, state); }
+
+  function show(n) {
+    state.step = n;
+    save();
+    document.querySelectorAll(".step").forEach(function (el) {
+      el.classList.toggle("on", Number(el.getAttribute("data-step")) === n);
+    });
+    $("stepnum").textContent = "第 " + (n + 1) + " 步 / 5";
+    $("bar").style.width = ((n + 1) / 5 * 100) + "%";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* Step 1: hundred grid */
+  var hundred = $("hundred");
+  for (var i = 0; i < 100; i++) hundred.appendChild(document.createElement("i"));
+  function drawPct() {
+    var r = Number($("pct-slider").value);
+    var cells = hundred.children;
+    for (var j = 0; j < 100; j++) cells[j].classList.toggle("on", j < r);
+    $("readout").textContent = r + "% = " + r + "/100 = " + (r / 100);
+  }
+  $("pct-slider").addEventListener("input", drawPct);
+  drawPct();
+
+  /* Step 2 */
+  function checkS2() {
+    var raw = $("l1-s2-input").value.replace(/[%％\s]/g, "");
+    var v = Number(raw);
+    var fb = $("l1-s2-fb");
+    if (raw === "" || isNaN(v)) {
+      fb.textContent = "先輸入一個數。";
+      fb.className = "feedback no";
+      return;
+    }
+    if (Math.abs(v - 37.5) < 0.01) {
+      fb.textContent = "✓ 正確。3 ÷ 8 = 0.375；0.375 × 100% = 37.5%。";
+      fb.className = "feedback ok";
+      state.s2 = true; save();
+      $("l1-s2-next").disabled = false;
+      aimTrack("lesson_fdp_s2_ok", {});
+    } else if (Math.abs(v - 0.375) < 0.001) {
+      fb.textContent = "✗ 0.375 是正確的小數，但題目問百分數：0.375 × 100% = ?";
+      fb.className = "feedback no";
+    } else {
+      fb.textContent = "✗ 不是 " + v + "。試下先計 3 ÷ 8，再 × 100%。";
+      fb.className = "feedback no";
+    }
+  }
+  $("l1-s2-check").addEventListener("click", checkS2);
+  $("l1-s2-input").addEventListener("keydown", function (e) { if (e.key === "Enter") checkS2(); });
+  $("l1-s2-hint").addEventListener("click", function () { $("l1-s2-hint-text").hidden = false; });
+
+  /* Step 3 */
+  document.querySelectorAll("#l1-s3-opts .opt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#l1-s3-opts .opt").forEach(function (x) { x.classList.remove("sel"); });
+      b.classList.add("sel");
+      var fb = $("l1-s3-fb");
+      if (b.getAttribute("data-k") === "A") {
+        fb.textContent = "✓ 正確。分子在上、分母在下：3 ÷ 8 = 0.375 = 37.5%。";
+        fb.className = "feedback ok";
+        state.s3 = true; save();
+        $("l1-s3-next").disabled = false;
+      } else {
+        fb.textContent = "✗ 再想：3/8 是「3 份 ÷ 8 份」。8 ÷ 3 方向倒轉了，答案會大 7 倍以上。";
+        fb.className = "feedback no";
+      }
+    });
+  });
+
+  /* Step 4 */
+  function readNum(id) { return Number($(id).value.replace(/[%％\s]/g, "")); }
+  function set4(key, ok, okText, noText) {
+    var fb = $("l1-s4" + key + "-fb");
+    if (ok) {
+      fb.textContent = "✓ 正確。" + okText;
+      fb.className = "feedback ok";
+      state.s4[key] = true; save();
+    } else {
+      fb.textContent = "✗ 再試一次。" + noText;
+      fb.className = "feedback no";
+    }
+    update4();
+  }
+  function update4() {
+    var keys = ["a", "b", "c"];
+    var left = keys.filter(function (k) { return !state.s4[k]; }).length;
+    $("l1-s4-next").disabled = left > 0;
+    $("l1-s4-status").textContent = left
+      ? "仲有 " + left + " 題未答啱。3 題全對先可以完成第一課。"
+      : "3 題全對，可以完成第一課。";
+  }
+  $("l1-s4a-btn").addEventListener("click", function () {
+    set4("a", Math.abs(readNum("l1-s4a") - 35) < 0.01, "0.35 × 100% = 35%。", "小數化百分數要 × 100：0.35 × 100 = ?");
+  });
+  $("l1-s4a").addEventListener("keydown", function (e) { if (e.key === "Enter") $("l1-s4a-btn").click(); });
+  $("l1-s4b-btn").addEventListener("click", function () {
+    set4("b", Math.abs(readNum("l1-s4b") - 0.12) < 0.0001, "12 ÷ 100 = 0.12。", "百分數化小數要 ÷ 100：12 ÷ 100 = ?");
+  });
+  $("l1-s4b").addEventListener("keydown", function (e) { if (e.key === "Enter") $("l1-s4b-btn").click(); });
+  $("l1-s4c-btn").addEventListener("click", function () {
+    set4("c", Math.abs(readNum("l1-s4c") - 40) < 0.01, "2 ÷ 5 = 0.4；0.4 × 100% = 40%。", "2 ÷ 5 = 0.4，再 × 100% = ?");
+  });
+  $("l1-s4c").addEventListener("keydown", function (e) { if (e.key === "Enter") $("l1-s4c-btn").click(); });
+
+  /* Completion */
+  function lessonCode() {
+    var raw = "aimedu-lesson-fdp-v1-s2" + (state.s2 ? 1 : 0) + "-s3" + (state.s3 ? 1 : 0) +
+      "-s4" + (state.s4.a ? 1 : 0) + (state.s4.b ? 1 : 0) + (state.s4.c ? 1 : 0);
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return "AIM-L1-" + (h >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(-4);
+  }
+
+  function summaryText() {
+    var lines = ["AIM-Edu 第一課（N1 分數、小數、百分數互化）完成", "完成代碼：" + lessonCode()];
+    var diag = aimLoad(AIM_KEY);
+    if (diag) {
+      var r = aimCompute(diag);
+      lines.push("診斷：" + r.correct + "/" + r.total + "；卡點：" + (r.firstWeak ? r.firstWeak.node.id + " " + r.firstWeak.node.name : "全部通過"));
+      lines.push("報告準確度：" + aimFeedbackText());
+    }
+    return lines.join("\n");
+  }
+
+  function renderDone() {
+    $("lesson-code").textContent = lessonCode();
+    var diag = aimLoad(AIM_KEY);
+    if (diag) {
+      $("lesson-cta").textContent = "返回你的診斷報告 →";
+      $("lesson-cta").href = "report.html";
+      $("lesson-cta-note").textContent = "做完第一課，返去報告睇下仲有邊個節點要補。";
+    }
+  }
+
+  $("lesson-copy").addEventListener("click", function () {
+    var note = $("lesson-copy-note");
+    function done(ok) {
+      note.textContent = ok ? "已複製。貼去 Reddit DM u/aimedu_hk。" : "複製失敗，請截圖。";
+      note.style.color = ok ? "var(--good)" : "var(--bad)";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summaryText()).then(function () { done(true); }).catch(function () { done(false); });
+    } else { done(false); }
+  });
+
+  function onStep(target) {
+    if (target === 4) {
+      if (!(state.s4.a && state.s4.b && state.s4.c)) return;
+      renderDone();
+      aimTrack("lesson_fdp_complete", { s2: state.s2, s3: state.s3, s4: state.s4 });
+    }
+    show(target);
+  }
+
+  document.querySelectorAll("[data-next]").forEach(function (b) {
+    b.addEventListener("click", function () { onStep(Number(b.getAttribute("data-next"))); });
+  });
+  document.querySelectorAll("[data-back]").forEach(function (b) {
+    b.addEventListener("click", function () { show(Number(b.getAttribute("data-back"))); });
+  });
+
+  /* restore */
+  $("l1-s2-next").disabled = !state.s2;
+  $("l1-s3-next").disabled = !state.s3;
+  update4();
+  if (state.step >= 4 && state.s4.a && state.s4.b && state.s4.c) {
+    renderDone();
+    show(4);
+  } else if (state.step > 0) {
+    show(Math.min(state.step, 3));
+  }
+})();
+</script>
+</body>
+</html>
