@@ -186,7 +186,7 @@ function aimRenderReport() {
     } else {
       setText("lesson-eyebrow", "下一步 · 互動課");
       setText("lesson-title", "你的卡點：" + weak.node.name);
-      setText("lesson-desc", "第一版互動課暫未覆蓋 " + weak.node.id + "。先做下面「今晚 10 分鐘」的練習；複製報告 DM 給我們，我們會優先補這一課。");
+      setText("lesson-desc", "第一版互動課暫未覆蓋 " + weak.node.id + "。先做下面「今晚 10 分鐘」的練習；複製報告 email 給我們，我們會優先補這一課。");
       lessonLink.textContent = "重溫先修：百分數的基數（可選） →";
       lessonLink.href = "lesson.html";
       setText("lesson-note", "可選 · 約 12 分鐘 · N2 先修");
@@ -223,7 +223,7 @@ function aimCopyReport() {
   const done = (ok) => {
     const el = document.getElementById("copy-note");
     if (el) {
-      el.textContent = ok ? "已複製。貼去 Reddit DM u/aimedu_hk 就可以。" : "複製失敗，請手動截圖。";
+      el.textContent = ok ? "已複製。貼去 email 或訊息俾我們：aimeduhk@gmail.com" : "複製失敗，請手動截圖。";
       el.style.color = ok ? "var(--good)" : "var(--bad)";
     }
   };

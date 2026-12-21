@@ -119,7 +119,7 @@
     <div class="card">
       <h3>你的完成代碼</h3>
       <p><span class="code" id="lesson-code">AIM-L5-XXXX</span></p>
-      <p class="small">截圖這個畫面，或複製完成摘要，DM 給我們的 Reddit <b>u/aimedu_hk</b>（IG @aimedu.hk 審核中）。我們會用你真實的完成情況，決定下一課教什麼。</p>
+      <p class="small">截圖這個畫面，或複製完成摘要，email 去 <a href="mailto:aimeduhk@gmail.com"><b>aimeduhk@gmail.com</b></a>。我們會用你真實的完成情況，決定下一課教什麼。</p>
       <p><button class="btn ghost small" type="button" id="lesson-copy">複製完成摘要</button> <span class="small" id="lesson-copy-note"></span></p>
     </div>
     <p><a class="btn" id="lesson-cta" href="diagnostic.html">去做 20 題診斷 →</a></p>
@@ -282,7 +282,7 @@
   $("lesson-copy").addEventListener("click", function () {
     var note = $("lesson-copy-note");
     function done(ok) {
-      note.textContent = ok ? "已複製。貼去 Reddit DM u/aimedu_hk。" : "複製失敗，請截圖。";
+      note.textContent = ok ? "已複製。貼去 email 或訊息俾我們：aimeduhk@gmail.com" : "複製失敗，請截圖。";
       note.style.color = ok ? "var(--good)" : "var(--bad)";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
